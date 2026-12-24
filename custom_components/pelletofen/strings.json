@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pelletofen einrichten",
+        "description": "Lokale IP des Ofenmoduls, Seriennummer und die Zugangsdaten des Hersteller-Portals.",
+        "data": {
+          "host": "IP des Ofenmoduls (z. B. 192.168.2.113)",
+          "serial": "Seriennummer des Moduls",
+          "email": "E-Mail (Hersteller-Portal)",
+          "password": "Passwort (Hersteller-Portal)",
+          "portal": "Portal-Adresse",
+          "scan_interval": "Abfrageintervall (Sekunden)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Ofenmodul nicht erreichbar.",
+      "cannot_connect_portal": "Hersteller-Portal nicht erreichbar.",
+      "invalid_auth": "Zugangsdaten abgelehnt."
+    },
+    "abort": {
+      "already_configured": "Dieser Ofen ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Pelletofen-Optionen",
+        "data": {
+          "scan_interval": "Abfrageintervall (Sekunden)",
+          "portal": "Portal-Adresse"
+        }
+      }
+    }
+  }
+}

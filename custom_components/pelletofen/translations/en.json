@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up pellet stove",
+        "description": "Local IP of the stove module, its serial number and the manufacturer portal credentials.",
+        "data": {
+          "host": "Stove module IP (e.g. 192.168.2.113)",
+          "serial": "Module serial number",
+          "email": "E-mail (manufacturer portal)",
+          "password": "Password (manufacturer portal)",
+          "portal": "Portal address",
+          "scan_interval": "Polling interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Stove module not reachable.",
+      "cannot_connect_portal": "Manufacturer portal not reachable.",
+      "invalid_auth": "Credentials rejected."
+    },
+    "abort": {
+      "already_configured": "This stove is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Pellet stove options",
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "portal": "Portal address"
+        }
+      }
+    }
+  }
+}
