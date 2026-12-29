@@ -33,12 +33,19 @@ Flow) – keine YAML-Konfiguration nötig.
 > Schema aus der Portal-Adresse ab – trägt man ein `https`-Portal ein, wird
 > automatisch `wss` genutzt, sobald der Hersteller das anbietet.
 
-## Installation über HACS
+## Installation über HACS / Marketplace
+
+1. In Home Assistant **HACS** bzw. den **Marketplace** öffnen und nach
+   **„Pelletofen"** suchen.
+2. „Pelletofen" installieren, Home Assistant neu starten.
+3. **Einstellungen → Geräte & Dienste → Integration hinzufügen → „Pelletofen"**.
+
+### Alternativ: benutzerdefiniertes Repository
+Falls die Integration (noch) nicht im Katalog erscheint:
 
 1. HACS → oben rechts **⋮ → Benutzerdefinierte Repositories**.
 2. Dieses GitHub-Repo eintragen, Typ **Integration**.
-3. „Pelletofen" installieren, Home Assistant neu starten.
-4. **Einstellungen → Geräte & Dienste → Integration hinzufügen → „Pelletofen"**.
+3. Dann wie oben installieren.
 
 ### Manuell (ohne HACS)
 Ordner `custom_components/pelletofen/` nach `/config/custom_components/`
@@ -72,7 +79,7 @@ Der Workflow `.github/workflows/validate.yaml` prüft bei jedem Push automatisch
 
 ## Status
 
-`0.1.2`.
+`0.1.3`.
 
 - **Lesen (Sensoren + Zustand):** entspricht der erprobten Scrape-Lösung des
   `/log`-Endpunkts.
