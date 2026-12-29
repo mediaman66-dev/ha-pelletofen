@@ -72,14 +72,14 @@ Der Workflow `.github/workflows/validate.yaml` prüft bei jedem Push automatisch
 
 ## Status
 
-`0.1.0`.
+`0.1.2`.
 
 - **Lesen (Sensoren + Zustand):** entspricht der erprobten Scrape-Lösung des
   `/log`-Endpunkts.
-- **Steuern (Start/Stopp, Solltemperatur über das Hersteller-Portal):** die
-  WebSocket-Steuerung in `api.py` ist **noch nicht an echter Hardware getestet**.
-  Sie startet und stoppt einen Ofen – bis zu einem Test durch jemanden direkt am
-  Gerät bitte mit Vorsicht und nur bewusst verwenden.
+- **Steuern (Start/Stopp, Solltemperatur über das Hersteller-Portal):** an echter
+  Hardware getestet (**Vittoria 8**): „Start" löst Zündung/Hochlauf aus, „Stopp"
+  fährt den Ofen sauber herunter, die gesetzte Solltemperatur wird übernommen –
+  keine Auffälligkeiten.
 
 ## Lizenz
 
