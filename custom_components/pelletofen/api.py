@@ -48,11 +48,19 @@ class PelletofenApi:
         portal: str,
     ) -> None:
         self._session = session
-        self._host = host.rstrip("/")
+        self._host = self._with_scheme(host)
         self._serial = serial
         self._email = email
         self._password = password
-        self._portal = portal.rstrip("/")
+        self._portal = self._with_scheme(portal)
+
+    @staticmethod
+    def _with_scheme(url: str) -> str:
+        """Ergaenzt http:// falls kein Schema angegeben ist (z. B. reine IP)."""
+        url = url.strip().rstrip("/")
+        if "://" not in url:
+            url = f"http://{url}"
+        return url
 
     # --- Lesen ----------------------------------------------------------
     async def async_poll(self) -> dict:
@@ -108,9 +116,10 @@ class PelletofenApi:
         token = await self.async_login()
         payload = {"cmd": cmd, "value": value, "serialNumber": self._serial}
 
-        host = self._portal.split("://", 1)[-1]
+        scheme, _, host = self._portal.partition("://")
+        ws_scheme = "wss" if scheme == "https" else "ws"
         query = urlencode({"EIO": "3", "transport": "websocket", "token": token})
-        ws_url = f"ws://{host}/socket.io/?{query}"
+        ws_url = f"{ws_scheme}://{host}/socket.io/?{query}"
 
         try:
             async with self._session.ws_connect(
@@ -147,4 +156,8 @@ class PelletofenApi:
                 if not connected:
                     raise PelletofenConnError("WebSocket nicht verbunden (Token/Server pruefen)")
         except (aiohttp.ClientError, asyncio.TimeoutError) as err:
-            raise PelletofenConnError(f"Steuerbefehl fehlgeschlagen: {err}") from err
+            # Fehlertext/Traceback NICHT uebernehmen: die WebSocket-URL (und damit
+            # das Token) steckt dort drin. Nur den Fehlertyp melden.
+            raise PelletofenConnError(
+                f"Steuerbefehl fehlgeschlagen ({type(err).__name__})"
+            ) from None

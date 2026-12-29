@@ -13,6 +13,11 @@ from homeassistant.config_entries import (
 )
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.selector import (
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
+)
 
 from .api import PelletofenApi, PelletofenAuthError, PelletofenConnError
 from .const import (
@@ -35,7 +40,9 @@ def _user_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             vol.Required(CONF_HOST, default=d.get(CONF_HOST, "")): str,
             vol.Required(CONF_SERIAL, default=d.get(CONF_SERIAL, "")): str,
             vol.Required(CONF_EMAIL, default=d.get(CONF_EMAIL, "")): str,
-            vol.Required(CONF_PASSWORD, default=d.get(CONF_PASSWORD, "")): str,
+            vol.Required(CONF_PASSWORD, default=d.get(CONF_PASSWORD, "")): TextSelector(
+                TextSelectorConfig(type=TextSelectorType.PASSWORD)
+            ),
             vol.Optional(CONF_PORTAL, default=d.get(CONF_PORTAL, DEFAULT_PORTAL)): str,
             vol.Optional(
                 CONF_SCAN_INTERVAL, default=d.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
@@ -97,14 +104,14 @@ class PelletofenConfigFlow(ConfigFlow, domain=DOMAIN):
     @staticmethod
     @callback
     def async_get_options_flow(config_entry: ConfigEntry) -> OptionsFlow:
-        return PelletofenOptionsFlow(config_entry)
+        return PelletofenOptionsFlow()
 
 
 class PelletofenOptionsFlow(OptionsFlow):
     """Erlaubt spaeteres Aendern von Portal und Abfrageintervall."""
 
-    def __init__(self, config_entry: ConfigEntry) -> None:
-        self.config_entry = config_entry
+    # self.config_entry wird von Home Assistant automatisch gesetzt und ist
+    # eine read-only property – daher kein eigenes __init__.
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None

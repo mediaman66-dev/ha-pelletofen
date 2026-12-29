@@ -27,6 +27,12 @@ Flow) – keine YAML-Konfiguration nötig.
   Ofen verlangt, setzt der Server.
 - Nur `aiohttp` (in Home Assistant enthalten) – keine zusätzlichen Pakete.
 
+> 🔒 **Transportverschlüsselung:** Der Hersteller-Server ist nur über `http`
+> (Port 3000) erreichbar; eine TLS-Variante ist nicht bekannt. E-Mail, Passwort
+> und Token laufen daher unverschlüsselt. Die Integration leitet das WebSocket-
+> Schema aus der Portal-Adresse ab – trägt man ein `https`-Portal ein, wird
+> automatisch `wss` genutzt, sobald der Hersteller das anbietet.
+
 ## Installation über HACS
 
 1. HACS → oben rechts **⋮ → Benutzerdefinierte Repositories**.
@@ -57,14 +63,6 @@ Im Dialog eintragen:
 `8` Reinigung beim Stoppen · `9` Stoppt · `10` Leerlauf · `11` Zeitschaltbetrieb ·
 `12` ECO · `13` Reinigung · `14` Blockiert · `15` Testbetrieb · `-1` Nicht lesbar
 
-## Vor dem Veröffentlichen
-
-- `manifest.json` (codeowners/Links) und `LICENSE` sind bereits auf
-  `mediaman66-dev` gesetzt.
-- Nach dem Hochladen: Repo-Beschreibung und ein Topic `home-assistant` /
-  `hacs` vergeben.
-- Keine echten Zugangsdaten, Seriennummern oder IPs committen.
-
 ## Validierung (GitHub Actions)
 
 Der Workflow `.github/workflows/validate.yaml` prüft bei jedem Push automatisch:
@@ -74,9 +72,14 @@ Der Workflow `.github/workflows/validate.yaml` prüft bei jedem Push automatisch
 
 ## Status
 
-`0.1.0` – Gerüst. Lese-Teil (Scrape des `/log`) und Steuer-Protokoll entsprechen
-der erprobten Lösung; der asynchrone WebSocket-Teil (`api.py`) sollte vor einem
-Release einmal an echter Hardware getestet werden.
+`0.1.0`.
+
+- **Lesen (Sensoren + Zustand):** entspricht der erprobten Scrape-Lösung des
+  `/log`-Endpunkts.
+- **Steuern (Start/Stopp, Solltemperatur über das Hersteller-Portal):** die
+  WebSocket-Steuerung in `api.py` ist **noch nicht an echter Hardware getestet**.
+  Sie startet und stoppt einen Ofen – bis zu einem Test durch jemanden direkt am
+  Gerät bitte mit Vorsicht und nur bewusst verwenden.
 
 ## Lizenz
 
